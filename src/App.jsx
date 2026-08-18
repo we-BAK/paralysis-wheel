@@ -267,7 +267,7 @@ export default function App() {
                 <textarea
                   value={bulkInput}
                   onChange={(e) => setBulkInput(e.target.value)}
-                  placeholder="Paste multiple options (one per line)..."
+                  placeholder="Paste multiple options (one per line)...
                   rows={4}
                   className="w-full bg-slate-800 border border-slate-700/80 rounded-xl p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm"
                 />
