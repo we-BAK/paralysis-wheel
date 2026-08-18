@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 
-// Audio Synthesizer
+// Audio Synthesizer via Web Audio API
 const playTickSound = () => {
   try {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -203,28 +203,16 @@ export default function App() {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
         
-        {/* Left Column: Canvas & Spin Trigger */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-          <div className="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[28px] border-t-amber-400 z-20 -mb-5 drop-shadow-lg" />
-          <canvas ref={canvasRef} width={360} height={360} className="rounded-full shadow-2xl" />
-
-          <button
-            onClick={spin}
-            disabled={isSpinning || items.length < 2}
-            className="mt-6 w-52 py-3.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-slate-950 font-black rounded-xl text-lg uppercase tracking-wider shadow-lg transition-all active:scale-95"
-          >
-            {isSpinning ? 'Spinning...' : 'Spin Wheel'}
-          </button>
-        </div>
-
-        {/* Right Column: High-Grade Input Controls */}
-        <div className="lg:col-span-7 flex flex-col justify-between">
+        {/* LEFT COLUMN: User Input Acceptor Panel */}
+        <div className="lg:col-span-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800 pb-8 lg:pb-0 lg:pr-8">
           <div>
-            {/* Tab Navigation Header */}
+            <h2 className="text-xl font-bold mb-4 text-slate-100">Wheel Options</h2>
+
+            {/* Input Navigation Header */}
             <div className="flex border-b border-slate-800 mb-6">
               <button
                 onClick={() => setInputTab('single')}
-                className={`pb-3 px-4 font-semibold text-sm transition-colors border-b-2 ${
+                className={`pb-3 px-3 font-semibold text-sm transition-colors border-b-2 ${
                   inputTab === 'single'
                     ? 'border-amber-400 text-amber-400'
                     : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -234,7 +222,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => setInputTab('bulk')}
-                className={`pb-3 px-4 font-semibold text-sm transition-colors border-b-2 ${
+                className={`pb-3 px-3 font-semibold text-sm transition-colors border-b-2 ${
                   inputTab === 'bulk'
                     ? 'border-amber-400 text-amber-400'
                     : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -244,7 +232,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => setInputTab('presets')}
-                className={`pb-3 px-4 font-semibold text-sm transition-colors border-b-2 ${
+                className={`pb-3 px-3 font-semibold text-sm transition-colors border-b-2 ${
                   inputTab === 'presets'
                     ? 'border-amber-400 text-amber-400'
                     : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -254,7 +242,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* Tab Content 1: Single Add */}
+            {/* Mode 1: Single Option Input */}
             {inputTab === 'single' && (
               <form onSubmit={handleAddSingle} className="flex gap-2 mb-6">
                 <input
@@ -273,7 +261,7 @@ export default function App() {
               </form>
             )}
 
-            {/* Tab Content 2: Bulk Add */}
+            {/* Mode 2: Bulk Option Input */}
             {inputTab === 'bulk' && (
               <div className="space-y-3 mb-6">
                 <textarea
@@ -292,7 +280,7 @@ export default function App() {
               </div>
             )}
 
-            {/* Tab Content 3: Quick Presets */}
+            {/* Mode 3: Quick Presets */}
             {inputTab === 'presets' && (
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {Object.keys(DEFAULT_PRESETS).map((key) => (
@@ -307,10 +295,10 @@ export default function App() {
               </div>
             )}
 
-            {/* Options List with Individual Color Pickers */}
+            {/* Manage Slice Items */}
             <div className="flex justify-between items-center mb-2 px-1">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Active Slices ({items.length})
+                Active Options ({items.length})
               </span>
               <button
                 onClick={() => setItems([])}
@@ -320,7 +308,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
               {items.map((item, idx) => (
                 <div
                   key={idx}
@@ -348,10 +336,28 @@ export default function App() {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Winner Banner */}
+        {/* RIGHT COLUMN: Interactive Canvas Wheel & Output */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
+          {/* Top Pointer */}
+          <div className="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[28px] border-t-amber-400 z-20 -mb-5 drop-shadow-lg" />
+
+          {/* HTML Canvas Wheel */}
+          <canvas ref={canvasRef} width={360} height={360} className="rounded-full shadow-2xl" />
+
+          {/* Spin Trigger */}
+          <button
+            onClick={spin}
+            disabled={isSpinning || items.length < 2}
+            className="mt-6 w-52 py-3.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-slate-950 font-black rounded-xl text-lg uppercase tracking-wider shadow-lg transition-all active:scale-95"
+          >
+            {isSpinning ? 'Spinning...' : 'Spin Wheel'}
+          </button>
+
+          {/* Result Banner */}
           {winner && (
-            <div className="mt-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center animate-pulse">
+            <div className="mt-6 w-full p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center animate-pulse">
               <span className="text-xs font-semibold text-emerald-400 tracking-wider uppercase">Winner</span>
               <p className="text-3xl font-black text-emerald-300 mt-1">{winner}</p>
             </div>
